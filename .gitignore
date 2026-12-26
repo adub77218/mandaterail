@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+sdk/python/dist/
+sdk/python/build/
+.pytest_cache/
+.venv/
+venv/
+*.db
+*.db-wal
+*.db-shm
+server/data/
+
+# Node
+node_modules/
+console/dist/
+sdk/typescript/dist/
+*.tsbuildinfo
+
+# Local / secrets
+.env
+.env.*
+!.env.example
+.pglite/
+.DS_Store
+
+# Demo bootstrap (raw keys never committed)
+server/data/demo_bootstrap.json

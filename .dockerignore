@@ -1,0 +1,10 @@
+.git
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+**/*.pyc
+server/data
+console/dist
+sdk/typescript/dist
+.env
+.env.*

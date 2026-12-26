@@ -1,0 +1,13 @@
+{
+  "name": "mandaterail",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Agent spend and circuit-breaker rail",
+  "scripts": {
+    "build": "npm --prefix console install && npm --prefix console run build",
+    "start": "python3 -m pip install -r server/requirements.txt && PYTHONPATH=server python3 server/run.py",
+    "test": "python3 -m pytest server/tests sdk/python/tests -q && npm --prefix sdk/typescript test",
+    "bench": "python3 server/bench_authorize.py"
+  }
+}

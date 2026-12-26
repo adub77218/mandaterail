@@ -1,0 +1,41 @@
+{
+  "name": "mandaterail-spend-guard",
+  "title": "MandateRail MCP spend guard",
+  "description": "Fail-closed MCP tool middleware that reserves spend on MandateRail before a tool runs, settles on success, and releases the hold if the tool throws. Caps, loop breakers, and ledger receipts stay on the rail.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "packages": [
+    {
+      "registry": "pypi",
+      "name": "mandaterail",
+      "version": "0.1.0",
+      "runtime": "python",
+      "entry": "mandaterail.wrap_mcp_tool"
+    },
+    {
+      "registry": "npm",
+      "name": "@mandaterail/sdk",
+      "version": "0.1.0",
+      "runtime": "node",
+      "entry": "wrapMcpTool"
+    }
+  ],
+  "environment": [
+    {
+      "name": "MANDATERAIL_API_KEY",
+      "description": "MandateRail API key bound to the mandate that owns this tool.",
+      "required": true
+    },
+    {
+      "name": "MANDATERAIL_BASE_URL",
+      "description": "MandateRail enforcer base URL. Defaults to http://127.0.0.1:8787.",
+      "required": false
+    }
+  ],
+  "tools": [
+    {
+      "name": "wrap_mcp_tool",
+      "description": "Wrap an MCP tool so every invocation authorizes an estimated decimal USD amount against a mandate before the tool body runs."
+    }
+  ]
+}
