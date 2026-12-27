@@ -26,12 +26,13 @@ jobs:
       - name: Install, test, and build
         working-directory: sdk/typescript
         run: |
+          npm install -g npm@11.15.0
           npm ci
           npm test
           npm run build
 
-      - name: Publish to npm
+      - name: Stage npm package
         working-directory: sdk/typescript
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npm publish --access public --provenance
+        run: npm stage publish
